@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>QA · 375px 뷰포트 가로 넘침 점검</title>
+<style>
+  body{margin:0;font:12px/1.5 monospace;background:#fff}
+  #out{padding:8px;white-space:pre;background:#111;color:#0f0}
+  .row{display:flex;gap:20px;padding:10px;align-items:flex-start}
+  iframe{width:375px;height:1000px;border:1px solid #ccc;display:block;background:#fff}
+</style>
+</head>
+<body>
+<div id="out">measuring…</div>
+<div class="row">
+  <iframe id="f1" title="yeonyu" src="https://qnrtjd96.github.io/yeonyu-2027/"></iframe>
+  <iframe id="f2" title="cardtax" src="https://qnrtjd96.github.io/card-tax-2026/"></iframe>
+  <iframe id="f3" title="salary" src="https://qnrtjd96.github.io/salary-2027/"></iframe>
+</div>
+<script>
+function cls(el){ return el.getAttribute('class') || ''; }
+function check(){
+  var res = [];
+  ['f1','f2','f3'].forEach(function(id){
+    var fr = document.getElementById(id);
+    try{
+      var d = fr.contentDocument;
+      var cw = d.documentElement.clientWidth;
+      var sw = d.documentElement.scrollWidth;
+      var bad = [];
+      Array.prototype.forEach.call(d.querySelectorAll('body *'), function(el){
+        var r = el.getBoundingClientRect();
+        if (r.width > 0 && (r.right > cw + 1 || r.left < -1)) {
+          bad.push(el.tagName.toLowerCase() + '.' + cls(el) + ' left=' + Math.round(r.left) + ' right=' + Math.round(r.right) + ' w=' + Math.round(r.width));
+        }
+      });
+      res.push({ id: id, url: fr.contentWindow.location.href, innerWidth: fr.contentWindow.innerWidth,
+                 clientWidth: cw, scrollWidth: sw, overflow: sw - cw, offenders: bad.slice(0, 10) });
+    }catch(e){ res.push({ id: id, error: String(e) }); }
+  });
+  document.getElementById('out').textContent = 'QA375 ' + JSON.stringify(res, null, 1);
+}
+window.addEventListener('load', function(){ setTimeout(check, 2500); });
+</script>
+</body>
+</html>
