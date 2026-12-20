@@ -4,6 +4,13 @@
 
 2027년 공휴일 24일(대체공휴일 포함)을 기준으로, 내 연차 일수에 맞춰 **가장 오래 쉬는 연차 조합**을 계산하는 웹페이지입니다. 설치·로그인·회원가입 없이 브라우저에서 바로 동작하며, 파일 하나(`index.html`)로만 이루어져 있습니다.
 
+- 라이브: <https://qnrtjd96.github.io/yeonyu-2027/>
+- 2호(자매 도구): [2026 연말정산 카드 황금비율 계산기](https://qnrtjd96.github.io/card-tax-2026/)
+- 3호(자매 도구): [2027 연봉 실수령액 계산기](https://qnrtjd96.github.io/salary-2027/)
+- 4호(자매 도구): [2027 연차수당·퇴직금 계산기](https://qnrtjd96.github.io/leave-pay-2027/)
+- 검은망고: <https://www.mangomarket.ai.kr/service/yeonyu-2027>
+- 드림보트: <https://dreamboat.kr/u/ai10k_lab/p/2027-%EC%97%B0%EC%B0%A8%ED%99%A9%EA%B8%88%EC%97%B0%ED%9C%B4-%EA%B3%84%EC%82%B0%EA%B8%B0>
+
 ## 기능
 
 - 연차 0~30일, 3가지 스타일로 최적 조합 계산
