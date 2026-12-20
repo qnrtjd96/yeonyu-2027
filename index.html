@@ -917,8 +917,15 @@ footer b{color:var(--ink2)}
     const line = $('resultLine'), meta = $('resultMeta'), eb = $('resultEyebrow'), stats = $('resultStats');
     if (!p) {
       eb.textContent = styleLabel[state.style];
-      line.textContent = '연차를 1일 이상 넣어 주세요';
-      meta.textContent = '아래 달력에서 연차 없이 쉬는 날을 먼저 확인해 보세요.';
+      if (state.leave <= 0) {
+        const free = getModel().free;
+        const freeTotal = free.reduce((a, b) => a + b.len, 0);
+        line.innerHTML = '연차 <b>0일</b> — 공휴일·주말만으로 쉬는 연휴';
+        meta.textContent = '연차 없이 쉬는 3일 이상 연휴 ' + free.length + '번(총 ' + freeTotal + '일)이에요. 연차를 1일 이상 넣으면 최적 조합을 찾아드려요.';
+      } else {
+        line.textContent = '연차를 1일 이상 넣어 주세요';
+        meta.textContent = '아래 달력에서 연차 없이 쉬는 날을 먼저 확인해 보세요.';
+      }
       stats.innerHTML = '';
       return;
     }
@@ -958,7 +965,9 @@ footer b{color:var(--ink2)}
   function renderPlans() {
     const box = $('planList');
     if (!state.plans.length) {
-      box.innerHTML = '<div class="card empty">연차 일수를 올리면 추천 조합이 여기에 나타나요.</div>';
+      box.innerHTML = '<div class="card empty">' + (state.leave <= 0
+        ? '연차 0일이에요. 아래 <b>연차 없이 쉬는 3일 이상 연휴</b>에서 공휴일만으로 쉬는 날을 먼저 확인해 보세요.'
+        : '연차 일수를 올리면 추천 조합이 여기에 나타나요.') + '</div>';
       return;
     }
     let html = '';
@@ -1340,10 +1349,9 @@ footer b{color:var(--ink2)}
     scheduleRender();
   }
 
-  let raf = null;
   function scheduleRender() {
-    if (raf) cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => { raf = null; render(); });
+    // 입력 즉시 반영 (백그라운드 탭 등에서 requestAnimationFrame이 지연돼 직전 결과가 남는 문제 방지)
+    render();
   }
 
   function updateURL() {
